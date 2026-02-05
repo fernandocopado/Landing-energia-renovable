@@ -723,15 +723,15 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== FINAL CTA SECTION ==================== */}
-        <section className="px-6 py-24 bg-[#0A0A0A]">
+        <section className="px-6 py-24">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl sm:text-4xl font-bold mb-6">Llegados a este punto, solo tienes <span className="text-[#00FF94]">dos opciones</span></h2>
             <div className="grid md:grid-cols-2 gap-8 my-12">
-              <div className="bg-[#121212] border border-[#27272A] p-8 text-left">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 text-left">
                 <p className="text-red-400 font-bold mb-4">Opción 1: Cerrar esta página</p>
                 <p className="text-[#A1A1AA]">Seguir como hasta ahora. Quemando presupuesto en campañas que no rinden, con la incertidumbre de no saber si el próximo mes entrarán clientes.</p>
               </div>
-              <div className="bg-[#121212] border border-[#00FF94] p-8 text-left">
+              <div className="bg-[#0a0a0a] border border-[#00FF94] p-8 text-left">
                 <p className="text-[#00FF94] font-bold mb-4">Opción 2: Tomar acción</p>
                 <p className="text-[#A1A1AA]">Instalar en tu negocio un sistema de captación de clientes predecible y rentable. Completar el formulario ahora para que analicemos tu caso.</p>
               </div>
