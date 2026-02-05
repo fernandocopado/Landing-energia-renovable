@@ -386,26 +386,26 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== PROBLEM SECTION ==================== */}
-        <section className="px-6 py-24 bg-[#0A0A0A]">
+        <section className="px-6 py-24">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-center">
               Pero tu realidad hoy se parece más a <span className="text-[#00FF94]">esto</span>
             </h2>
             <p className="text-[#A1A1AA] text-lg mb-12 text-center">La escena es siempre la misma...</p>
             <div className="space-y-6">
-              <div className="bg-[#121212] border border-[#27272A] p-6 hover:border-[#00FF94]/30 transition-colors">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-6 hover:border-[#00FF94]/30 transition-colors">
                 <p className="text-[#A1A1AA] text-lg">
                   Abres el panel de <span className="text-white font-medium">Google Ads</span> y sientes esa punzada en el estómago. 
                   El presupuesto se esfuma, los clics entran, pero <span className="text-[#00FF94]">el teléfono no suena</span>.
                 </p>
               </div>
-              <div className="bg-[#121212] border border-[#27272A] p-6 hover:border-[#00FF94]/30 transition-colors">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-6 hover:border-[#00FF94]/30 transition-colors">
                 <p className="text-[#A1A1AA] text-lg">
                   En Meta captas leads a través del formulario nativo, pero cuando les llamas, 
                   <span className="text-[#00FF94]"> no se acuerdan que han dejado sus datos</span>.
                 </p>
               </div>
-              <div className="bg-[#121212] border border-[#27272A] p-6 hover:border-[#00FF94]/30 transition-colors">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-6 hover:border-[#00FF94]/30 transition-colors">
                 <p className="text-[#A1A1AA] text-lg">
                   Abres Instagram, y ahí están ellos. <span className="text-white font-medium">Tus competidores</span>. 
                   Acaparan toda la atención, se llevan a los clientes que deberían ser tuyos y parece que lo hacen sin esfuerzo.
