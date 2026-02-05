@@ -181,7 +181,7 @@ export default function LandingPage() {
       <div className="hero-glow absolute inset-0 pointer-events-none" />
 
       {/* Header */}
-      <header className="glass fixed top-0 left-0 right-0 z-50 border-b border-[#27272A]">
+      <header className="glass fixed top-0 left-0 right-0 z-50 border-b border-[#1a1a1a]">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Zap className="w-8 h-8 text-[#00FF94]" />
