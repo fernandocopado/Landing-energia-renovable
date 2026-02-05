@@ -708,7 +708,7 @@ export default function LandingPage() {
                 <AccordionItem 
                   key={index} 
                   value={`item-${index}`}
-                  className="bg-[#0A0A0A] border border-[#27272A] px-6 data-[state=open]:border-[#00FF94]/50"
+                  className="bg-[#0a0a0a] border border-[#1a1a1a] px-6 data-[state=open]:border-[#00FF94]/50"
                 >
                   <AccordionTrigger className="text-left hover:no-underline hover:text-[#00FF94] py-6">
                     <span className="font-bold">{faq.question}</span>
