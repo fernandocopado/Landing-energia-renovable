@@ -212,10 +212,10 @@ export default function LandingPage() {
             <div className="grid lg:grid-cols-2 gap-16 items-start">
               {/* Left - Hero Content */}
               <div className="animate-fade-in-up">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#0A0A0A] border border-[#27272A] rounded-sm mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#0A0A0A] border border-[#1a1a1a] rounded-sm mb-8">
                   <span className="w-2 h-2 bg-[#00FF94] rounded-full animate-pulse" />
                   <span className="text-sm text-[#A1A1AA]">
-                    Media Buyer | Embudos de Marketing para Energías Renovables
+                    Publicidad Online | Embudos de Marketing y Estrategias en LinkedIn para empresas de Energías Renovables
                   </span>
                 </div>
 
