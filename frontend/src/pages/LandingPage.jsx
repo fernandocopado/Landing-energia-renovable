@@ -344,15 +344,15 @@ export default function LandingPage() {
                     <div className="space-y-4">
                       <div>
                         <Label htmlFor="contact_name" className="text-[#A1A1AA] mb-2 block">Tu nombre *</Label>
-                        <Input id="contact_name" data-testid="input-contact-name" placeholder="Ej: Juan García" value={formData.contact_name} onChange={(e) => handleInputChange("contact_name", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
+                        <Input id="contact_name" data-testid="input-contact-name" placeholder="Ej: Juan García" value={formData.contact_name} onChange={(e) => handleInputChange("contact_name", e.target.value)} className="bg-[#0d0d0d] border-[#1a1a1a] focus:border-[#00FF94] h-12" />
                       </div>
                       <div>
                         <Label htmlFor="email" className="text-[#A1A1AA] mb-2 block">Email *</Label>
-                        <Input id="email" data-testid="input-email" type="email" placeholder="tu@email.com" value={formData.email} onChange={(e) => handleInputChange("email", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
+                        <Input id="email" data-testid="input-email" type="email" placeholder="tu@email.com" value={formData.email} onChange={(e) => handleInputChange("email", e.target.value)} className="bg-[#0d0d0d] border-[#1a1a1a] focus:border-[#00FF94] h-12" />
                       </div>
                       <div>
                         <Label htmlFor="phone" className="text-[#A1A1AA] mb-2 block">Teléfono *</Label>
-                        <Input id="phone" data-testid="input-phone" type="tel" placeholder="+34 600 000 000" value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
+                        <Input id="phone" data-testid="input-phone" type="tel" placeholder="+34 600 000 000" value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} className="bg-[#0d0d0d] border-[#1a1a1a] focus:border-[#00FF94] h-12" />
                       </div>
                     </div>
                   </div>
