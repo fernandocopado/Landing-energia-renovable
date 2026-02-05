@@ -263,7 +263,7 @@ export default function LandingPage() {
               {/* Right - Multi-step Form */}
               <div
                 id="lead-form"
-                className="bg-[#0A0A0A] border border-[#27272A] p-8 lg:p-10 animate-fade-in-up delay-200"
+                className="bg-[#080808] border border-[#1a1a1a] p-8 lg:p-10 animate-fade-in-up delay-200"
                 style={{ animationFillMode: "forwards" }}
                 data-testid="lead-form-container"
               >
@@ -277,7 +277,7 @@ export default function LandingPage() {
                       {Math.round(progress)}%
                     </span>
                   </div>
-                  <Progress value={progress} className="h-1 bg-[#27272A]" />
+                  <Progress value={progress} className="h-1 bg-[#1a1a1a]" />
                 </div>
 
                 {/* Step 1 */}
