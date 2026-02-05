@@ -678,7 +678,7 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== PROCESS SECTION ==================== */}
-        <section id="proceso" className="px-6 py-24 bg-[#0A0A0A]">
+        <section id="proceso" className="px-6 py-24">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Así es como vamos a <span className="text-[#00FF94]">transformar</span> tu marketing</h2>
@@ -686,7 +686,7 @@ export default function LandingPage() {
             </div>
             <div className="space-y-6">
               {PROCESS_STEPS.map((s, i) => (
-                <div key={i} className="bg-[#121212] border border-[#27272A] p-6 flex gap-6 items-start hover:border-[#00FF94]/50 transition-colors">
+                <div key={i} className="bg-[#0a0a0a] border border-[#1a1a1a] p-6 flex gap-6 items-start hover:border-[#00FF94]/50 transition-colors">
                   <div className="text-4xl font-black text-[#00FF94]/30">{s.number}</div>
                   <div><h3 className="text-xl font-bold mb-2">{s.title}</h3><p className="text-[#A1A1AA]">{s.description}</p></div>
                 </div>
