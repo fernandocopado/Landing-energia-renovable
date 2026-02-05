@@ -24,8 +24,63 @@ db = client[os.environ['DB_NAME']]
 # LLM Key
 EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
 
+# Auth config
+JWT_SECRET = os.environ.get('JWT_SECRET', 'default-secret')
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', '')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+
+security = HTTPBearer()
+
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
+
+# ========== AUTH MODELS ==========
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+class LoginResponse(BaseModel):
+    token: str
+    email: str
+
+class TokenData(BaseModel):
+    email: str
+    exp: datetime
+
+# ========== AUTH FUNCTIONS ==========
+
+def create_token(email: str) -> str:
+    expiration = datetime.now(timezone.utc) + timedelta(hours=24)
+    payload = {
+        "email": email,
+        "exp": expiration
+    }
+    return jwt.encode(payload, JWT_SECRET, algorithm="HS256")
+
+def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)) -> str:
+    token = credentials.credentials
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=["HS256"])
+        return payload.get("email")
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(status_code=401, detail="Token expirado")
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Token inválido")
+
+# ========== AUTH ENDPOINTS ==========
+
+@api_router.post("/auth/login", response_model=LoginResponse)
+async def login(request: LoginRequest):
+    if request.email != ADMIN_EMAIL or request.password != ADMIN_PASSWORD:
+        raise HTTPException(status_code=401, detail="Credenciales incorrectas")
+    
+    token = create_token(request.email)
+    return LoginResponse(token=token, email=request.email)
+
+@api_router.get("/auth/verify")
+async def verify_auth(email: str = Depends(verify_token)):
+    return {"valid": True, "email": email}
 
 # ========== MODELS ==========
 
