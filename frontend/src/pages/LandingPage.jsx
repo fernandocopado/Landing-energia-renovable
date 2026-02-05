@@ -7,24 +7,29 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
   ArrowRight,
   ArrowLeft,
   Zap,
   Target,
   TrendingUp,
-  Users,
-  CheckCircle2,
-  XCircle,
-  BarChart3,
-  Mail,
   Bot,
+  Mail,
   Megaphone,
   Clock,
   Shield,
   Rocket,
   BadgeCheck,
-  MessageSquare,
+  BarChart3,
+  CheckCircle2,
+  XCircle,
   ChevronRight,
+  Linkedin,
 } from "lucide-react";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -73,6 +78,33 @@ const PROCESS_STEPS = [
     number: "06",
     title: "Optimización Continua",
     description: "Monitorizamos métricas, realizamos tests A/B y ajustamos para maximizar el retorno de tu inversión.",
+  },
+];
+
+const FAQ_ITEMS = [
+  {
+    question: "¿Qué hace un consultor de marketing digital especializado en energías renovables?",
+    answer: "Un consultor de marketing digital te ayudará en la transformación digital de tu empresa de energías renovables. Debe tener formación en las distintas áreas del marketing como SEO, diseño web, redes sociales, publicidad online, diseño de embudos de ventas y analítica web. Nuestro equipo es especialista en publicidad online (Google Ads, Facebook Ads e Instagram Ads) y diseño de embudos de ventas específicos para el sector solar y de cargadores EV."
+  },
+  {
+    question: "¿Cuánto tiempo se tarda en ver resultados?",
+    answer: "Para poder diseñar, lanzar, medir y optimizar el sistema, necesitamos un mínimo de 4 meses de trabajo conjunto. Es el tiempo realista para empezar a generar resultados tangibles. Sin embargo, no creemos en los contratos de permanencia que te atan. Nuestra relación se basa en la confianza y los resultados, no en una firma que nos obligue si alguna de las partes no está satisfecha."
+  },
+  {
+    question: "¿Cuáles son los problemas habituales de las empresas que no son rentables en internet?",
+    answer: "Los problemas más comunes son: 1) Tener una web sin tráfico cualificado - es necesario saber cómo tus clientes potenciales buscan tus servicios en internet. 2) Campañas publicitarias poco rentables - por no conocer en profundidad las plataformas o por no realizar trabajo de optimización y seguimiento. 3) No tener implementados embudos de marketing o ventas - la mayoría de empresas no tienen un sistema para convertir desconocidos en clientes."
+  },
+  {
+    question: "¿Cuándo necesito contratar un consultor de marketing digital?",
+    answer: "Necesitas contratar un consultor cuando: empiezas en el mundo digital sin conocimientos suficientes, no consigues captar la atención de los clientes potenciales, te sientes perdido y no sabes si tu negocio tiene más recorrido online, no sabes diseñar un embudo de ventas, o no sabes crear campañas publicitarias optimizadas. Resumiendo: cuando le dedicas muchas horas a captar clientes y no alcanzas los objetivos propuestos."
+  },
+  {
+    question: "¿Qué incluye el servicio de captación 360º?",
+    answer: "El servicio incluye: auditoría completa de tu situación actual, diseño de embudo de ventas personalizado, creación de contenidos y copy persuasivo, implementación técnica de campañas y automatizaciones, lanzamiento y activación del sistema, y monitorización continua con tests A/B para optimizar resultados. Actúo como el director de marketing que tu empresa necesita, pero sin estar en nómina."
+  },
+  {
+    question: "¿Cuánto cuesta el servicio?",
+    answer: "La inversión depende de las necesidades específicas de tu empresa y los objetivos que quieras alcanzar. La inversión en publicidad en plataformas como Google o Meta no está incluida y dependerá de tus necesidades. Para darte un presupuesto personalizado, necesitamos conocer tu situación actual en una llamada de auditoría gratuita."
   },
 ];
 
@@ -159,8 +191,11 @@ export default function LandingPage() {
             <a href="#servicios" className="hidden md:block text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200">
               Servicios
             </a>
-            <a href="#proceso" className="hidden md:block text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200">
-              Proceso
+            <a href="#nosotros" className="hidden md:block text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200">
+              Nosotros
+            </a>
+            <a href="#faq" className="hidden md:block text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200">
+              FAQ
             </a>
             <a href="/admin" className="text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200" data-testid="admin-link">
               Admin
@@ -250,36 +285,16 @@ export default function LandingPage() {
                   <div className="space-y-6 animate-slide-in-right" key="step1">
                     <div>
                       <h2 className="text-2xl font-bold mb-2">Cuéntanos sobre tu empresa</h2>
-                      <p className="text-[#A1A1AA]">
-                        Queremos conocerte mejor para ofrecerte una estrategia personalizada
-                      </p>
+                      <p className="text-[#A1A1AA]">Queremos conocerte mejor para ofrecerte una estrategia personalizada</p>
                     </div>
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="company_name" className="text-[#A1A1AA] mb-2 block">
-                          Nombre de la empresa *
-                        </Label>
-                        <Input
-                          id="company_name"
-                          data-testid="input-company-name"
-                          placeholder="Ej: Solar Solutions S.L."
-                          value={formData.company_name}
-                          onChange={(e) => handleInputChange("company_name", e.target.value)}
-                          className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12"
-                        />
+                        <Label htmlFor="company_name" className="text-[#A1A1AA] mb-2 block">Nombre de la empresa *</Label>
+                        <Input id="company_name" data-testid="input-company-name" placeholder="Ej: Solar Solutions S.L." value={formData.company_name} onChange={(e) => handleInputChange("company_name", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
                       </div>
                       <div>
-                        <Label htmlFor="website" className="text-[#A1A1AA] mb-2 block">
-                          Web (opcional)
-                        </Label>
-                        <Input
-                          id="website"
-                          data-testid="input-website"
-                          placeholder="https://tuempresa.com"
-                          value={formData.website}
-                          onChange={(e) => handleInputChange("website", e.target.value)}
-                          className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12"
-                        />
+                        <Label htmlFor="website" className="text-[#A1A1AA] mb-2 block">Web (opcional)</Label>
+                        <Input id="website" data-testid="input-website" placeholder="https://tuempresa.com" value={formData.website} onChange={(e) => handleInputChange("website", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
                       </div>
                     </div>
                   </div>
@@ -294,16 +309,7 @@ export default function LandingPage() {
                     </div>
                     <div className="space-y-3">
                       {SERVICES.map((service) => (
-                        <button
-                          key={service.value}
-                          data-testid={`service-${service.value}`}
-                          onClick={() => handleInputChange("main_service", service.value)}
-                          className={`radio-option w-full p-4 text-left border transition-colors duration-200 ${
-                            formData.main_service === service.value
-                              ? "selected border-[#00FF94] bg-[#00FF94]/10"
-                              : "border-[#27272A] bg-[#121212] hover:border-[#00FF94]/50"
-                          }`}
-                        >
+                        <button key={service.value} data-testid={`service-${service.value}`} onClick={() => handleInputChange("main_service", service.value)} className={`radio-option w-full p-4 text-left border transition-colors duration-200 ${formData.main_service === service.value ? "selected border-[#00FF94] bg-[#00FF94]/10" : "border-[#27272A] bg-[#121212] hover:border-[#00FF94]/50"}`}>
                           <span className="font-medium">{service.label}</span>
                         </button>
                       ))}
@@ -320,16 +326,7 @@ export default function LandingPage() {
                     </div>
                     <div className="space-y-3">
                       {REVENUE_OPTIONS.map((option) => (
-                        <button
-                          key={option.value}
-                          data-testid={`revenue-${option.value}`}
-                          onClick={() => handleInputChange("monthly_revenue", option.value)}
-                          className={`radio-option w-full p-4 text-left border transition-colors duration-200 ${
-                            formData.monthly_revenue === option.value
-                              ? "selected border-[#00FF94] bg-[#00FF94]/10"
-                              : "border-[#27272A] bg-[#121212] hover:border-[#00FF94]/50"
-                          }`}
-                        >
+                        <button key={option.value} data-testid={`revenue-${option.value}`} onClick={() => handleInputChange("monthly_revenue", option.value)} className={`radio-option w-full p-4 text-left border transition-colors duration-200 ${formData.monthly_revenue === option.value ? "selected border-[#00FF94] bg-[#00FF94]/10" : "border-[#27272A] bg-[#121212] hover:border-[#00FF94]/50"}`}>
                           <span className="font-medium">{option.label}</span>
                         </button>
                       ))}
@@ -346,45 +343,16 @@ export default function LandingPage() {
                     </div>
                     <div className="space-y-4">
                       <div>
-                        <Label htmlFor="contact_name" className="text-[#A1A1AA] mb-2 block">
-                          Tu nombre *
-                        </Label>
-                        <Input
-                          id="contact_name"
-                          data-testid="input-contact-name"
-                          placeholder="Ej: Juan García"
-                          value={formData.contact_name}
-                          onChange={(e) => handleInputChange("contact_name", e.target.value)}
-                          className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12"
-                        />
+                        <Label htmlFor="contact_name" className="text-[#A1A1AA] mb-2 block">Tu nombre *</Label>
+                        <Input id="contact_name" data-testid="input-contact-name" placeholder="Ej: Juan García" value={formData.contact_name} onChange={(e) => handleInputChange("contact_name", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
                       </div>
                       <div>
-                        <Label htmlFor="email" className="text-[#A1A1AA] mb-2 block">
-                          Email *
-                        </Label>
-                        <Input
-                          id="email"
-                          data-testid="input-email"
-                          type="email"
-                          placeholder="tu@email.com"
-                          value={formData.email}
-                          onChange={(e) => handleInputChange("email", e.target.value)}
-                          className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12"
-                        />
+                        <Label htmlFor="email" className="text-[#A1A1AA] mb-2 block">Email *</Label>
+                        <Input id="email" data-testid="input-email" type="email" placeholder="tu@email.com" value={formData.email} onChange={(e) => handleInputChange("email", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
                       </div>
                       <div>
-                        <Label htmlFor="phone" className="text-[#A1A1AA] mb-2 block">
-                          Teléfono *
-                        </Label>
-                        <Input
-                          id="phone"
-                          data-testid="input-phone"
-                          type="tel"
-                          placeholder="+34 600 000 000"
-                          value={formData.phone}
-                          onChange={(e) => handleInputChange("phone", e.target.value)}
-                          className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12"
-                        />
+                        <Label htmlFor="phone" className="text-[#A1A1AA] mb-2 block">Teléfono *</Label>
+                        <Input id="phone" data-testid="input-phone" type="tel" placeholder="+34 600 000 000" value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
                       </div>
                     </div>
                   </div>
@@ -393,12 +361,7 @@ export default function LandingPage() {
                 {/* Navigation Buttons */}
                 <div className="flex justify-between mt-8">
                   {step > 1 ? (
-                    <Button
-                      variant="outline"
-                      onClick={prevStep}
-                      data-testid="btn-prev-step"
-                      className="border-[#27272A] hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent"
-                    >
+                    <Button variant="outline" onClick={prevStep} data-testid="btn-prev-step" className="border-[#27272A] hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent">
                       <ArrowLeft className="w-4 h-4 mr-2" />
                       Anterior
                     </Button>
@@ -406,22 +369,12 @@ export default function LandingPage() {
                     <div />
                   )}
                   {step < totalSteps ? (
-                    <Button
-                      onClick={nextStep}
-                      disabled={!canProceed()}
-                      data-testid="btn-next-step"
-                      className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
+                    <Button onClick={nextStep} disabled={!canProceed()} data-testid="btn-next-step" className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow disabled:opacity-50 disabled:cursor-not-allowed">
                       Siguiente
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   ) : (
-                    <Button
-                      onClick={handleSubmit}
-                      disabled={!canProceed() || isSubmitting}
-                      data-testid="btn-submit-form"
-                      className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow disabled:opacity-50"
-                    >
+                    <Button onClick={handleSubmit} disabled={!canProceed() || isSubmitting} data-testid="btn-submit-form" className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow disabled:opacity-50">
                       {isSubmitting ? "Enviando..." : "Solicitar Estrategia"}
                       {!isSubmitting && <ArrowRight className="w-4 h-4 ml-2" />}
                     </Button>
@@ -438,11 +391,7 @@ export default function LandingPage() {
             <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-center">
               Pero tu realidad hoy se parece más a <span className="text-[#00FF94]">esto</span>
             </h2>
-            
-            <p className="text-[#A1A1AA] text-lg mb-12 text-center">
-              La escena es siempre la misma...
-            </p>
-
+            <p className="text-[#A1A1AA] text-lg mb-12 text-center">La escena es siempre la misma...</p>
             <div className="space-y-6">
               <div className="bg-[#121212] border border-[#27272A] p-6 hover:border-[#00FF94]/30 transition-colors">
                 <p className="text-[#A1A1AA] text-lg">
@@ -450,25 +399,20 @@ export default function LandingPage() {
                   El presupuesto se esfuma, los clics entran, pero <span className="text-[#00FF94]">el teléfono no suena</span>.
                 </p>
               </div>
-
               <div className="bg-[#121212] border border-[#27272A] p-6 hover:border-[#00FF94]/30 transition-colors">
                 <p className="text-[#A1A1AA] text-lg">
                   En Meta captas leads a través del formulario nativo, pero cuando les llamas, 
                   <span className="text-[#00FF94]"> no se acuerdan que han dejado sus datos</span>.
                 </p>
               </div>
-
               <div className="bg-[#121212] border border-[#27272A] p-6 hover:border-[#00FF94]/30 transition-colors">
                 <p className="text-[#A1A1AA] text-lg">
                   Abres Instagram, y ahí están ellos. <span className="text-white font-medium">Tus competidores</span>. 
                   Acaparan toda la atención, se llevan a los clientes que deberían ser tuyos y parece que lo hacen sin esfuerzo.
                 </p>
               </div>
-
               <div className="text-center mt-10">
-                <p className="text-xl text-white font-medium italic">
-                  "¿Pero qué es lo que estoy haciendo mal?"
-                </p>
+                <p className="text-xl text-white font-medium italic">"¿Pero qué es lo que estoy haciendo mal?"</p>
               </div>
             </div>
           </div>
@@ -477,28 +421,17 @@ export default function LandingPage() {
         {/* ==================== SOLUTION SECTION ==================== */}
         <section className="px-6 py-24">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              La respuesta es más sencilla de lo que crees
-            </h2>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4">La respuesta es más sencilla de lo que crees</h2>
             <p className="text-[#00FF94] text-xl mb-12">(y no, la culpa no es tuya)</p>
-
             <div className="text-left space-y-6 text-lg text-[#A1A1AA]">
               <p>
                 Antes, las cosas eran más sencillas. Lanzabas un anuncio en Google, publicabas algo en redes y los clientes llegaban.
                 <span className="text-white font-medium"> Pero ese juego se acabó</span>. Las reglas han cambiado por completo.
               </p>
-
               <p>
                 Hoy el mercado de energías renovables se ha sofisticado, hay más competidores que nunca y eso ha 
                 <span className="text-[#00FF94]"> disparado los costes</span> para conseguir un solo cliente.
               </p>
-
-              <p>
-                Tampoco puedes hacer de director de marketing, contratar un freelance para que gestione campañas, 
-                una agencia para que publique algo en Instagram y un diseñador web para que haga una web bonita 
-                (pero que no genera visitas ni leads cualificados).
-              </p>
-
               <div className="bg-[#0A0A0A] border border-[#27272A] p-8 my-8">
                 <p className="text-white text-xl">
                   Cada pieza puede ser buena por separado, pero no están conectadas. Es como tener a los mejores músicos del mundo, 
@@ -508,254 +441,220 @@ export default function LandingPage() {
                   El resultado no es una sinfonía, es ruido. Y el ruido no atrae clientes. Los espanta.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
 
-              <p>
-                Para que un desconocido se convierta en cliente, necesita recorrer un camino. Un <span className="text-white font-medium">embudo de ventas</span> que 
-                lo guíe paso a paso, desde que te descubre hasta que te paga. Un sistema de marketing multicanal donde tus anuncios, 
-                tu web, tus emails y tus redes sociales trabajen sincronizados.
-              </p>
+        {/* ==================== ABOUT US SECTION ==================== */}
+        <section id="nosotros" className="px-6 py-24 bg-[#0A0A0A]">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl font-bold mb-16 text-center">
+              Y estos somos <span className="text-[#00FF94]">nosotros</span>
+            </h2>
+
+            {/* Consultant 1 - Fernando Copado */}
+            <div className="grid md:grid-cols-2 gap-12 items-center mb-24">
+              {/* Photo */}
+              <div className="relative flex justify-center">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-[#00FF94] rounded-full blur-3xl opacity-20 scale-110" />
+                  <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-[#00FF94]/30" style={{ background: "radial-gradient(circle, #00FF94 0%, #00CC76 50%, #009955 100%)" }}>
+                    <img 
+                      src="https://customer-assets.emergentagent.com/job_solarleadgen/artifacts/ycapc3gk_Consultor-media-buyer.png.webp" 
+                      alt="Fernando Copado - Consultor Media Buyer"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Info */}
+              <div className="border-l-2 border-[#00FF94] pl-8">
+                <p className="text-[#A1A1AA] text-lg mb-2">HOLA, SOY</p>
+                <h3 className="text-4xl md:text-5xl font-black mb-4">FERNANDO COPADO</h3>
+                <p className="text-xl text-[#00FF94] font-bold mb-6">Embudos de Ventas y Publicidad Digital</p>
+                
+                <div className="space-y-4 text-[#A1A1AA]">
+                  <p>
+                    Pongo tu negocio frente a personas interesadas en tus servicios. ¿Cómo? Creando campañas publicitarias 
+                    optimizadas para enviarles a un embudo de ventas donde puedas ganarte su confianza y demostrar que eres 
+                    la mejor solución a su problema.
+                  </p>
+                  <p>
+                    Dentro de una estrategia de ventas ganadora, tienes que tener en cuenta todas las piezas del Customer Journey 
+                    de tus clientes potenciales, es decir, conocer el camino por el que pasan antes, durante y después de comprar 
+                    y tener claros los puntos de contacto con la marca.
+                  </p>
+                  <p>
+                    En este sentido, es lo que ofrezco a mis clientes: diseñar todo su sistema de ventas desde la adquisición 
+                    de tráfico cualificado hasta la implementación de funnels de conversión y automatizar su marketing.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Consultant 2 - Domingo Barquilla */}
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              {/* Info - Left side on this one */}
+              <div className="border-l-2 border-[#00FF94] pl-8 order-2 md:order-1">
+                <p className="text-[#A1A1AA] text-lg mb-2">HOLA, SOY</p>
+                <h3 className="text-4xl md:text-5xl font-black mb-4">DOMINGO BARQUILLA</h3>
+                <p className="text-xl text-[#00FF94] font-bold mb-6 flex items-center gap-2">
+                  <Linkedin className="w-5 h-5" />
+                  LinkedIn Lead Generation & Marketing Automatizado
+                </p>
+                
+                <div className="space-y-4 text-[#A1A1AA]">
+                  <p>
+                    Estoy especializado en estrategias de captación de leads en LinkedIn y marketing automatizado. 
+                    Ayudo a empresas de energías renovables a posicionarse como referentes en su sector y captar 
+                    clientes B2B de alto valor.
+                  </p>
+                  <p>
+                    Como conocedor de las estrategias de LinkedIn, tengo todas las respuestas que necesitas cuando se trata 
+                    de conseguir que tu negocio se haga notar y posicione mejor en esta red profesional. Además, implemento 
+                    sistemas de automatización que trabajan 24/7 para ti.
+                  </p>
+                  <p>
+                    Me encargo de todas las necesidades de investigación de tu público objetivo, creación de contenidos 
+                    estratégicos y campañas de outreach, trabajando contigo para elaborar una estrategia de marketing 
+                    automatizada que te ayudará a conseguir reuniones con decisores de compra.
+                  </p>
+                </div>
+              </div>
+
+              {/* Photo - Right side */}
+              <div className="relative flex justify-center order-1 md:order-2">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-[#00FF94] rounded-full blur-3xl opacity-20 scale-110" />
+                  <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-[#00FF94]/30" style={{ background: "radial-gradient(circle, #00FF94 0%, #00CC76 50%, #009955 100%)" }}>
+                    <img 
+                      src="https://customer-assets.emergentagent.com/job_solarleadgen/artifacts/dgvce4wo_senor-domingo.png.webp" 
+                      alt="Domingo Barquilla - Especialista LinkedIn"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ==================== SERVICES SECTION ==================== */}
-        <section id="servicios" className="px-6 py-24 bg-[#0A0A0A]">
+        <section id="servicios" className="px-6 py-24">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Sistema de Captación <span className="text-[#00FF94]">360º</span>
-              </h2>
-              <p className="text-lg text-[#A1A1AA] max-w-2xl mx-auto">
-                El método para NO quemar dinero. Empieza a recibir clientes y deja de apagar fuegos.
-              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Sistema de Captación <span className="text-[#00FF94]">360º</span></h2>
+              <p className="text-lg text-[#A1A1AA] max-w-2xl mx-auto">El método para NO quemar dinero. Empieza a recibir clientes y deja de apagar fuegos.</p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-[#121212] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Target className="w-6 h-6 text-[#00FF94]" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Atracción Estratégica</h3>
-                <p className="text-[#A1A1AA]">
-                  Campañas de Google Ads y Meta Ads para atraer al perfil exacto de cliente de energías renovables 
-                  que está buscando activamente una solución como la tuya.
-                </p>
+                <p className="text-[#A1A1AA]">Campañas de Google Ads y Meta Ads para atraer al perfil exacto de cliente de energías renovables que está buscando activamente una solución como la tuya.</p>
               </div>
 
-              <div className="bg-[#121212] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <TrendingUp className="w-6 h-6 text-[#00FF94]" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Conversión Inteligente</h3>
-                <p className="text-[#A1A1AA]">
-                  Páginas de destino y embudos de venta diseñados con un único objetivo: convertir a un visitante 
-                  curioso en un lead cualificado para instalaciones solares o cargadores EV.
-                </p>
+                <p className="text-[#A1A1AA]">Páginas de destino y embudos de venta diseñados con un único objetivo: convertir a un visitante curioso en un lead cualificado para instalaciones solares o cargadores EV.</p>
               </div>
 
-              <div className="bg-[#121212] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Bot className="w-6 h-6 text-[#00FF94]" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Automatización con IA 24/7</h3>
-                <p className="text-[#A1A1AA]">
-                  Chatbots y agentes de IA en tu web para atención 24/7 que cualifican leads y agendan reuniones, 
-                  asegurando que no se te escape ni una sola venta.
-                </p>
+                <p className="text-[#A1A1AA]">Chatbots y agentes de IA en tu web para atención 24/7 que cualifican leads y agendan reuniones, asegurando que no se te escape ni una sola venta.</p>
               </div>
 
-              <div className="bg-[#121212] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Megaphone className="w-6 h-6 text-[#00FF94]" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Marketing de Contenidos</h3>
-                <p className="text-[#A1A1AA]">
-                  Contenido de valor para posicionarte como el experto de referencia en energías renovables 
-                  de tu zona y atraer clientes de forma natural.
-                </p>
+                <p className="text-[#A1A1AA]">Contenido de valor para posicionarte como el experto de referencia en energías renovables de tu zona y atraer clientes de forma natural.</p>
               </div>
 
-              <div className="bg-[#121212] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Mail className="w-6 h-6 text-[#00FF94]" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">Nurturing y Cierre</h3>
-                <p className="text-[#A1A1AA]">
-                  Secuencias de email marketing automáticas que generan confianza y acompañan a tus potenciales 
-                  clientes hasta que están listos para la venta.
-                </p>
+                <p className="text-[#A1A1AA]">Secuencias de email marketing automáticas que generan confianza y acompañan a tus potenciales clientes hasta que están listos para la venta.</p>
               </div>
 
-              <div className="bg-[#121212] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <BarChart3 className="w-6 h-6 text-[#00FF94]" />
                 </div>
                 <h3 className="text-xl font-bold mb-3">CRM y Seguimiento</h3>
-                <p className="text-[#A1A1AA]">
-                  Sistema de gestión de leads con pipeline visual para que nunca más pierdas una oportunidad 
-                  de venta por falta de seguimiento.
-                </p>
+                <p className="text-[#A1A1AA]">Sistema de gestión de leads con pipeline visual para que nunca más pierdas una oportunidad de venta por falta de seguimiento.</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* ==================== BENEFITS SECTION ==================== */}
-        <section className="px-6 py-24">
+        <section className="px-6 py-24 bg-[#0A0A0A]">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Lo que conseguirás con el Sistema <span className="text-[#00FF94]">360º</span>
-              </h2>
-              <p className="text-lg text-[#A1A1AA] max-w-2xl mx-auto">
-                Más allá de los clics y las métricas de vanidad, lo que de verdad necesitas son resultados tangibles.
-              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Lo que conseguirás con el Sistema <span className="text-[#00FF94]">360º</span></h2>
+              <p className="text-lg text-[#A1A1AA] max-w-2xl mx-auto">Más allá de los clics y las métricas de vanidad, lo que de verdad necesitas son resultados tangibles.</p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5 text-black" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Flujo constante de oportunidades</h3>
-                  <p className="text-[#A1A1AA]">
-                    Se acabó la montaña rusa. Un sistema que atrae leads cualificados de forma continua 
-                    para que tu equipo comercial tenga siempre la agenda llena.
-                  </p>
-                </div>
+                <div className="flex-shrink-0"><div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center"><TrendingUp className="w-5 h-5 text-black" /></div></div>
+                <div><h3 className="font-bold text-lg mb-2">Flujo constante de oportunidades</h3><p className="text-[#A1A1AA]">Se acabó la montaña rusa. Un sistema que atrae leads cualificados de forma continua para que tu equipo comercial tenga siempre la agenda llena.</p></div>
               </div>
-
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center">
-                    <Clock className="w-5 h-5 text-black" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Más tiempo para tu negocio</h3>
-                  <p className="text-[#A1A1AA]">
-                    Delega toda la estrategia, ejecución y optimización. Recupera las horas que hoy 
-                    pierdes intentando descifrar campañas.
-                  </p>
-                </div>
+                <div className="flex-shrink-0"><div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center"><Clock className="w-5 h-5 text-black" /></div></div>
+                <div><h3 className="font-bold text-lg mb-2">Más tiempo para tu negocio</h3><p className="text-[#A1A1AA]">Delega toda la estrategia, ejecución y optimización. Recupera las horas que hoy pierdes intentando descifrar campañas.</p></div>
               </div>
-
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center">
-                    <Shield className="w-5 h-5 text-black" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Inversión bajo control</h3>
-                  <p className="text-[#A1A1AA]">
-                    Informes claros y transparentes para que entiendas el retorno de cada euro invertido. 
-                    Control total sin el estrés operativo.
-                  </p>
-                </div>
+                <div className="flex-shrink-0"><div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center"><Shield className="w-5 h-5 text-black" /></div></div>
+                <div><h3 className="font-bold text-lg mb-2">Inversión bajo control</h3><p className="text-[#A1A1AA]">Informes claros y transparentes para que entiendas el retorno de cada euro invertido. Control total sin el estrés operativo.</p></div>
               </div>
-
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center">
-                    <BadgeCheck className="w-5 h-5 text-black" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Ahorro de costes</h3>
-                  <p className="text-[#A1A1AA]">
-                    Accede a un director de marketing 360º por un coste mucho más reducido que contratar 
-                    un equipo interno o múltiples agencias.
-                  </p>
-                </div>
+                <div className="flex-shrink-0"><div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center"><BadgeCheck className="w-5 h-5 text-black" /></div></div>
+                <div><h3 className="font-bold text-lg mb-2">Ahorro de costes</h3><p className="text-[#A1A1AA]">Accede a un director de marketing 360º por un coste mucho más reducido que contratar un equipo interno o múltiples agencias.</p></div>
               </div>
-
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center">
-                    <Rocket className="w-5 h-5 text-black" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Ventaja sobre la competencia</h3>
-                  <p className="text-[#A1A1AA]">
-                    Mientras tus competidores siguen con tácticas obsoletas, tú tendrás un sistema 
-                    cohesionado con IA y automatizaciones.
-                  </p>
-                </div>
+                <div className="flex-shrink-0"><div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center"><Rocket className="w-5 h-5 text-black" /></div></div>
+                <div><h3 className="font-bold text-lg mb-2">Ventaja sobre la competencia</h3><p className="text-[#A1A1AA]">Mientras tus competidores siguen con tácticas obsoletas, tú tendrás un sistema cohesionado con IA y automatizaciones.</p></div>
               </div>
-
               <div className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center">
-                    <BarChart3 className="w-5 h-5 text-black" />
-                  </div>
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg mb-2">Preparado para escalar</h3>
-                  <p className="text-[#A1A1AA]">
-                    Un sistema modular y flexible que crece al mismo ritmo que tu empresa. 
-                    Si mañana quieres duplicar tu captación, el sistema está listo.
-                  </p>
-                </div>
+                <div className="flex-shrink-0"><div className="w-10 h-10 bg-[#00FF94] rounded-sm flex items-center justify-center"><BarChart3 className="w-5 h-5 text-black" /></div></div>
+                <div><h3 className="font-bold text-lg mb-2">Preparado para escalar</h3><p className="text-[#A1A1AA]">Un sistema modular y flexible que crece al mismo ritmo que tu empresa. Si mañana quieres duplicar tu captación, el sistema está listo.</p></div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ==================== IS THIS FOR YOU SECTION ==================== */}
-        <section className="px-6 py-24 bg-[#0A0A0A]">
+        <section className="px-6 py-24">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-center">
-              ¿Es esto para ti?
-            </h2>
-
+            <h2 className="text-3xl sm:text-4xl font-bold mb-12 text-center">¿Es esto para ti?</h2>
             <div className="grid md:grid-cols-2 gap-12">
-              {/* YES Column */}
               <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <CheckCircle2 className="w-8 h-8 text-[#00FF94]" />
-                  <h3 className="text-2xl font-bold">Esto es para ti si...</h3>
-                </div>
+                <div className="flex items-center gap-3 mb-6"><CheckCircle2 className="w-8 h-8 text-[#00FF94]" /><h3 className="text-2xl font-bold">Esto es para ti si...</h3></div>
                 <ul className="space-y-4">
-                  {[
-                    "Tienes una empresa de instalaciones solares, cargadores EV o aerotermia y quieres crecer.",
-                    "Vendes servicios de alto valor y necesitas un flujo constante de leads cualificados.",
-                    "Estás dispuesto a invertir un presupuesto adecuado porque entiendes que los resultados requieren recursos.",
-                    "Tu servicio ya está validado en el mercado, pero te falta el sistema para escalar.",
-                    "Estás cansado de coordinar múltiples freelancers o agencias y buscas una solución 360º.",
-                    "Valoras tener un trato directo y buscas un especialista que se integre como parte de tu equipo.",
-                  ].map((item, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <ChevronRight className="w-5 h-5 text-[#00FF94] flex-shrink-0 mt-0.5" />
-                      <span className="text-[#A1A1AA]">{item}</span>
-                    </li>
+                  {["Tienes una empresa de instalaciones solares, cargadores EV o aerotermia y quieres crecer.", "Vendes servicios de alto valor y necesitas un flujo constante de leads cualificados.", "Estás dispuesto a invertir un presupuesto adecuado porque entiendes que los resultados requieren recursos.", "Tu servicio ya está validado en el mercado, pero te falta el sistema para escalar.", "Estás cansado de coordinar múltiples freelancers o agencias y buscas una solución 360º."].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3"><ChevronRight className="w-5 h-5 text-[#00FF94] flex-shrink-0 mt-0.5" /><span className="text-[#A1A1AA]">{item}</span></li>
                   ))}
                 </ul>
               </div>
-
-              {/* NO Column */}
               <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <XCircle className="w-8 h-8 text-red-500" />
-                  <h3 className="text-2xl font-bold">Esto NO es para ti si...</h3>
-                </div>
+                <div className="flex items-center gap-3 mb-6"><XCircle className="w-8 h-8 text-red-500" /><h3 className="text-2xl font-bold">Esto NO es para ti si...</h3></div>
                 <ul className="space-y-4">
-                  {[
-                    "No tienes claro si el marketing digital es necesario para tu negocio o esperas resultados milagrosos sin invertir.",
-                    "Aún no has validado tu oferta en el mercado y no tienes claro qué problema resuelves.",
-                    "Tu principal criterio para decidir es el precio y no el valor del servicio.",
-                    "No estás dispuesto a implicarte en el proceso. Buscas a alguien que lo haga todo sin tu feedback.",
-                    "Tienes una mentalidad de 'solución rápida' y no estás interesado en construir un sistema a largo plazo.",
-                    "No tienes la intención de invertir en marketing para generar clientes de forma predecible.",
-                  ].map((item, index) => (
-                    <li key={index} className="flex items-start gap-3">
-                      <ChevronRight className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                      <span className="text-[#A1A1AA]">{item}</span>
-                    </li>
+                  {["No tienes claro si el marketing digital es necesario para tu negocio.", "Aún no has validado tu oferta en el mercado.", "Tu principal criterio para decidir es el precio y no el valor.", "No estás dispuesto a implicarte en el proceso.", "Tienes una mentalidad de 'solución rápida'."].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3"><ChevronRight className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" /><span className="text-[#A1A1AA]">{item}</span></li>
                   ))}
                 </ul>
               </div>
@@ -764,76 +663,65 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== PROCESS SECTION ==================== */}
-        <section id="proceso" className="px-6 py-24">
+        <section id="proceso" className="px-6 py-24 bg-[#0A0A0A]">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-                Así es como vamos a <span className="text-[#00FF94]">transformar</span> tu marketing
-              </h2>
-              <p className="text-lg text-[#A1A1AA] max-w-2xl mx-auto">
-                Sin sorpresas ni jerga técnica. Un proceso probado y ordenado.
-              </p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Así es como vamos a <span className="text-[#00FF94]">transformar</span> tu marketing</h2>
+              <p className="text-lg text-[#A1A1AA] max-w-2xl mx-auto">Sin sorpresas ni jerga técnica. Un proceso probado y ordenado.</p>
             </div>
-
             <div className="space-y-6">
-              {PROCESS_STEPS.map((step, index) => (
-                <div
-                  key={index}
-                  className="bg-[#0A0A0A] border border-[#27272A] p-6 flex gap-6 items-start hover:border-[#00FF94]/50 transition-colors"
-                >
-                  <div className="text-4xl font-black text-[#00FF94]/30">{step.number}</div>
-                  <div>
-                    <h3 className="text-xl font-bold mb-2">{step.title}</h3>
-                    <p className="text-[#A1A1AA]">{step.description}</p>
-                  </div>
+              {PROCESS_STEPS.map((s, i) => (
+                <div key={i} className="bg-[#121212] border border-[#27272A] p-6 flex gap-6 items-start hover:border-[#00FF94]/50 transition-colors">
+                  <div className="text-4xl font-black text-[#00FF94]/30">{s.number}</div>
+                  <div><h3 className="text-xl font-bold mb-2">{s.title}</h3><p className="text-[#A1A1AA]">{s.description}</p></div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
+        {/* ==================== FAQ SECTION ==================== */}
+        <section id="faq" className="px-6 py-24">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Preguntas <span className="text-[#00FF94]">Frecuentes</span></h2>
+              <p className="text-lg text-[#A1A1AA]">Resolvemos tus dudas antes de dar el paso</p>
+            </div>
+
+            <Accordion type="single" collapsible className="space-y-4">
+              {FAQ_ITEMS.map((faq, index) => (
+                <AccordionItem 
+                  key={index} 
+                  value={`item-${index}`}
+                  className="bg-[#0A0A0A] border border-[#27272A] px-6 data-[state=open]:border-[#00FF94]/50"
+                >
+                  <AccordionTrigger className="text-left hover:no-underline hover:text-[#00FF94] py-6">
+                    <span className="font-bold">{faq.question}</span>
+                  </AccordionTrigger>
+                  <AccordionContent className="text-[#A1A1AA] pb-6">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+
         {/* ==================== FINAL CTA SECTION ==================== */}
         <section className="px-6 py-24 bg-[#0A0A0A]">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              Llegados a este punto, solo tienes <span className="text-[#00FF94]">dos opciones</span>
-            </h2>
-
+            <h2 className="text-3xl sm:text-4xl font-bold mb-6">Llegados a este punto, solo tienes <span className="text-[#00FF94]">dos opciones</span></h2>
             <div className="grid md:grid-cols-2 gap-8 my-12">
               <div className="bg-[#121212] border border-[#27272A] p-8 text-left">
                 <p className="text-red-400 font-bold mb-4">Opción 1: Cerrar esta página</p>
-                <p className="text-[#A1A1AA]">
-                  Seguir como hasta ahora. Quemando presupuesto en campañas que no rinden, con la incertidumbre 
-                  de no saber si el próximo mes entrarán clientes y con la frustración de sentir que tu marketing 
-                  es un pozo sin fondo.
-                </p>
+                <p className="text-[#A1A1AA]">Seguir como hasta ahora. Quemando presupuesto en campañas que no rinden, con la incertidumbre de no saber si el próximo mes entrarán clientes.</p>
               </div>
-
               <div className="bg-[#121212] border border-[#00FF94] p-8 text-left">
                 <p className="text-[#00FF94] font-bold mb-4">Opción 2: Tomar acción</p>
-                <p className="text-[#A1A1AA]">
-                  Instalar en tu negocio un sistema de captación de clientes predecible y rentable. 
-                  Completar el formulario ahora para que analicemos tu caso y te presentemos una estrategia personalizada.
-                </p>
+                <p className="text-[#A1A1AA]">Instalar en tu negocio un sistema de captación de clientes predecible y rentable. Completar el formulario ahora para que analicemos tu caso.</p>
               </div>
             </div>
-
-            <div className="bg-[#121212] border border-[#27272A] p-8 mb-8">
-              <p className="text-[#A1A1AA] mb-6">
-                <span className="text-[#00FF94] font-bold">Importante:</span> Solo trabajamos con empresas 
-                que están realmente preparadas para dar el salto. Si cumples con el perfil adecuado, 
-                esta es tu oportunidad.
-              </p>
-              <p className="text-white font-medium">
-                No la pospongas: cada día que pasa, tu competencia te quita clientes.
-              </p>
-            </div>
-
-            <Button
-              onClick={scrollToForm}
-              className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow text-lg px-10 py-6 h-auto"
-              data-testid="final-cta-button"
-            >
+            <Button onClick={scrollToForm} className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow text-lg px-10 py-6 h-auto" data-testid="final-cta-button">
               Quiero captar más clientes para mi negocio
               <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
@@ -849,9 +737,7 @@ export default function LandingPage() {
             <Zap className="w-5 h-5 text-[#00FF94]" />
             <span className="font-bold">EnergyGrowth</span>
           </div>
-          <p className="text-sm text-[#52525B]">
-            © 2025 EnergyGrowth. Todos los derechos reservados.
-          </p>
+          <p className="text-sm text-[#52525B]">© 2025 EnergyGrowth. Todos los derechos reservados.</p>
         </div>
       </footer>
     </div>
