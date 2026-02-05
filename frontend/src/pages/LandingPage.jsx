@@ -220,8 +220,8 @@ export default function LandingPage() {
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
-                  Deja de quemar tu presupuesto en{" "}
-                  <span className="text-[#00FF94]">marketing obsoleto</span>
+                  Hacemos crecer tu negocio de{" "}
+                  <span className="text-[#00FF94]">energías renovables</span>
                 </h1>
 
                 <p className="text-xl text-[#A1A1AA] mb-6 max-w-xl">
