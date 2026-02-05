@@ -432,7 +432,7 @@ export default function LandingPage() {
                 Hoy el mercado de energías renovables se ha sofisticado, hay más competidores que nunca y eso ha 
                 <span className="text-[#00FF94]"> disparado los costes</span> para conseguir un solo cliente.
               </p>
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 my-8">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 my-8">
                 <p className="text-white text-xl">
                   Cada pieza puede ser buena por separado, pero no están conectadas. Es como tener a los mejores músicos del mundo, 
                   pero cada uno toca una canción diferente en una habitación separada.
