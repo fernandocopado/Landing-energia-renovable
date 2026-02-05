@@ -326,7 +326,7 @@ export default function LandingPage() {
                     </div>
                     <div className="space-y-3">
                       {REVENUE_OPTIONS.map((option) => (
-                        <button key={option.value} data-testid={`revenue-${option.value}`} onClick={() => handleInputChange("monthly_revenue", option.value)} className={`radio-option w-full p-4 text-left border transition-colors duration-200 ${formData.monthly_revenue === option.value ? "selected border-[#00FF94] bg-[#00FF94]/10" : "border-[#27272A] bg-[#121212] hover:border-[#00FF94]/50"}`}>
+                        <button key={option.value} data-testid={`revenue-${option.value}`} onClick={() => handleInputChange("monthly_revenue", option.value)} className={`radio-option w-full p-4 text-left border transition-colors duration-200 ${formData.monthly_revenue === option.value ? "selected border-[#00FF94] bg-[#00FF94]/10" : "border-[#1a1a1a] bg-[#0d0d0d] hover:border-[#00FF94]/50"}`}>
                           <span className="font-medium">{option.label}</span>
                         </button>
                       ))}
