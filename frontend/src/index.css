@@ -176,7 +176,7 @@ input, textarea, select {
 
 @layer base {
     :root {
-        --background: 0 0% 2%;
+        --background: 0 0% 0%;
         --foreground: 0 0% 100%;
         --card: 0 0% 4%;
         --card-foreground: 0 0% 100%;
@@ -186,14 +186,14 @@ input, textarea, select {
         --primary-foreground: 0 0% 0%;
         --secondary: 195 100% 50%;
         --secondary-foreground: 0 0% 0%;
-        --muted: 0 0% 15%;
+        --muted: 0 0% 10%;
         --muted-foreground: 0 0% 64%;
         --accent: 153 100% 50%;
         --accent-foreground: 0 0% 0%;
         --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 100%;
-        --border: 0 0% 15%;
-        --input: 0 0% 15%;
+        --border: 0 0% 10%;
+        --input: 0 0% 10%;
         --ring: 153 100% 50%;
         --radius: 0.25rem;
     }
