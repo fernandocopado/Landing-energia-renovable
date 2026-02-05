@@ -41,8 +41,16 @@ const SERVICE_LABELS = {
 };
 
 export default function AdminDashboard() {
+  const navigate = useNavigate();
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userEmail");
+    navigate("/login");
+    toast.success("Sesión cerrada");
+  };
 
   const fetchLeads = async () => {
     setLoading(true);
