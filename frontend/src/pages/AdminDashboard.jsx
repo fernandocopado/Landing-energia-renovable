@@ -120,17 +120,29 @@ export default function AdminDashboard() {
             <span className="text-[#52525B] ml-2">/ CRM</span>
           </Link>
 
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={fetchLeads}
-            disabled={loading}
-            data-testid="btn-refresh-leads"
-            className="border-[#27272A] hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent"
-          >
-            <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
-            Actualizar
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={fetchLeads}
+              disabled={loading}
+              data-testid="btn-refresh-leads"
+              className="border-[#27272A] hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent"
+            >
+              <RefreshCw className={`w-4 h-4 mr-2 ${loading ? "animate-spin" : ""}`} />
+              Actualizar
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleLogout}
+              data-testid="btn-logout"
+              className="border-[#27272A] hover:border-red-500 hover:text-red-500 bg-transparent"
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Salir
+            </Button>
+          </div>
         </div>
       </header>
 
