@@ -564,7 +564,7 @@ export default function LandingPage() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Target className="w-6 h-6 text-[#00FF94]" />
                 </div>
@@ -572,7 +572,7 @@ export default function LandingPage() {
                 <p className="text-[#A1A1AA]">Campañas de Google Ads y Meta Ads para atraer al perfil exacto de cliente de energías renovables que está buscando activamente una solución como la tuya.</p>
               </div>
 
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <TrendingUp className="w-6 h-6 text-[#00FF94]" />
                 </div>
@@ -580,7 +580,7 @@ export default function LandingPage() {
                 <p className="text-[#A1A1AA]">Páginas de destino y embudos de venta diseñados con un único objetivo: convertir a un visitante curioso en un lead cualificado para instalaciones solares o cargadores EV.</p>
               </div>
 
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Bot className="w-6 h-6 text-[#00FF94]" />
                 </div>
@@ -588,7 +588,7 @@ export default function LandingPage() {
                 <p className="text-[#A1A1AA]">Chatbots y agentes de IA en tu web para atención 24/7 que cualifican leads y agendan reuniones, asegurando que no se te escape ni una sola venta.</p>
               </div>
 
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Megaphone className="w-6 h-6 text-[#00FF94]" />
                 </div>
@@ -596,7 +596,7 @@ export default function LandingPage() {
                 <p className="text-[#A1A1AA]">Contenido de valor para posicionarte como el experto de referencia en energías renovables de tu zona y atraer clientes de forma natural.</p>
               </div>
 
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <Mail className="w-6 h-6 text-[#00FF94]" />
                 </div>
@@ -604,7 +604,7 @@ export default function LandingPage() {
                 <p className="text-[#A1A1AA]">Secuencias de email marketing automáticas que generan confianza y acompañan a tus potenciales clientes hasta que están listos para la venta.</p>
               </div>
 
-              <div className="bg-[#0A0A0A] border border-[#27272A] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
+              <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8 hover:border-[#00FF94]/50 transition-colors duration-300 group">
                 <div className="w-12 h-12 bg-[#00FF94]/10 rounded-sm flex items-center justify-center mb-6 group-hover:bg-[#00FF94]/20 transition-colors">
                   <BarChart3 className="w-6 h-6 text-[#00FF94]" />
                 </div>
