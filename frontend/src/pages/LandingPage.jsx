@@ -555,6 +555,144 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* ==================== LINKEDIN STRATEGY SECTION ==================== */}
+        <section className="px-6 py-24">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              {/* Left - Content */}
+              <div>
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#0a0a0a] border border-[#00FF94]/30 rounded-sm mb-6">
+                  <Linkedin className="w-4 h-4 text-[#00FF94]" />
+                  <span className="text-sm text-[#00FF94] font-medium">Estrategia Premium</span>
+                </div>
+
+                <h2 className="text-3xl sm:text-4xl font-bold mb-6">
+                  LinkedIn: El canal <span className="text-[#00FF94]">B2B más potente</span> para energías renovables
+                </h2>
+
+                <p className="text-lg text-[#A1A1AA] mb-6">
+                  Mientras tu competencia sigue peleando por clics caros en Google, los decisores de compra 
+                  de grandes proyectos solares e industriales están en LinkedIn. Y nosotros sabemos cómo llegar a ellos.
+                </p>
+
+                <div className="space-y-4 mb-8">
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-[#00FF94] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-black" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-white">Acceso directo a decisores</p>
+                      <p className="text-[#A1A1AA] text-sm">Conecta con gerentes, directores de operaciones y facility managers que deciden sobre instalaciones solares e industriales.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-[#00FF94] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-black" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-white">Posicionamiento como experto</p>
+                      <p className="text-[#A1A1AA] text-sm">Contenido estratégico que te posiciona como referente del sector renovable en tu zona geográfica.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-[#00FF94] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-black" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-white">Outreach automatizado</p>
+                      <p className="text-[#A1A1AA] text-sm">Secuencias de mensajes personalizados que generan reuniones cualificadas en piloto automático.</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-[#00FF94] rounded-sm flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <CheckCircle2 className="w-4 h-4 text-black" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-white">Leads de alto valor</p>
+                      <p className="text-[#A1A1AA] text-sm">Proyectos industriales y comerciales con tickets medios 10x superiores al residencial.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <Button
+                  onClick={() => document.getElementById("lead-form")?.scrollIntoView({ behavior: "smooth" })}
+                  className="bg-[#00FF94] text-black hover:bg-[#00CC76] font-bold btn-glow"
+                >
+                  Quiero captar clientes B2B
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+
+              {/* Right - Stats & Visual */}
+              <div className="space-y-6">
+                <div className="bg-[#0a0a0a] border border-[#1a1a1a] p-8">
+                  <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+                    <Linkedin className="w-6 h-6 text-[#0A66C2]" />
+                    ¿Por qué LinkedIn para el sector renovable?
+                  </h3>
+                  
+                  <div className="space-y-6">
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <span className="text-[#A1A1AA]">Decisores en LinkedIn España</span>
+                        <span className="text-[#00FF94] font-bold">+4M</span>
+                      </div>
+                      <div className="h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#00FF94] rounded-full" style={{ width: "85%" }} />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <span className="text-[#A1A1AA]">Tasa de respuesta vs email frío</span>
+                        <span className="text-[#00FF94] font-bold">3x mayor</span>
+                      </div>
+                      <div className="h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#00FF94] rounded-full" style={{ width: "75%" }} />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between mb-2">
+                        <span className="text-[#A1A1AA]">Coste por lead cualificado B2B</span>
+                        <span className="text-[#00FF94] font-bold">-60% vs Ads</span>
+                      </div>
+                      <div className="h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div className="h-full bg-[#00FF94] rounded-full" style={{ width: "90%" }} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-[#0a0a0a] border border-[#00FF94]/30 p-6">
+                  <p className="text-[#00FF94] font-bold mb-2">Ideal para:</p>
+                  <ul className="space-y-2 text-[#A1A1AA]">
+                    <li className="flex items-center gap-2">
+                      <ChevronRight className="w-4 h-4 text-[#00FF94]" />
+                      Instalaciones solares industriales y comerciales
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <ChevronRight className="w-4 h-4 text-[#00FF94]" />
+                      Proyectos de autoconsumo para empresas
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <ChevronRight className="w-4 h-4 text-[#00FF94]" />
+                      Flotas de cargadores EV para empresas
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <ChevronRight className="w-4 h-4 text-[#00FF94]" />
+                      PPAs y contratos de energía a largo plazo
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ==================== SERVICES SECTION ==================== */}
         <section id="servicios" className="px-6 py-24">
           <div className="max-w-7xl mx-auto">
