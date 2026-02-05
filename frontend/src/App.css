@@ -25,9 +25,9 @@
 /* Chatbot styles */
 .chatbot-container {
     position: fixed;
-    bottom: 24px;
+    bottom: 100px;
     right: 24px;
-    z-index: 1000;
+    z-index: 9999;
 }
 
 .chat-bubble {
