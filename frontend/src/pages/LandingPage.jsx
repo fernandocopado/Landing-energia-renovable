@@ -361,7 +361,7 @@ export default function LandingPage() {
                 {/* Navigation Buttons */}
                 <div className="flex justify-between mt-8">
                   {step > 1 ? (
-                    <Button variant="outline" onClick={prevStep} data-testid="btn-prev-step" className="border-[#27272A] hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent">
+                    <Button variant="outline" onClick={prevStep} data-testid="btn-prev-step" className="border-[#1a1a1a] hover:border-[#00FF94] hover:text-[#00FF94] bg-transparent">
                       <ArrowLeft className="w-4 h-4 mr-2" />
                       Anterior
                     </Button>
