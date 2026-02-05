@@ -616,7 +616,7 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== BENEFITS SECTION ==================== */}
-        <section className="px-6 py-24 bg-[#0A0A0A]">
+        <section className="px-6 py-24">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">Lo que conseguirás con el Sistema <span className="text-[#00FF94]">360º</span></h2>
