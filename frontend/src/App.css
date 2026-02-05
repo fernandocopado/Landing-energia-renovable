@@ -1,34 +1,97 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Kanban specific styles */
+.kanban-column {
+    min-height: 500px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.kanban-card {
+    border-left: 3px solid var(--primary);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
+.kanban-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* Form wizard */
+.form-step {
+    opacity: 0;
+}
+
+.form-step.active {
+    opacity: 1;
+}
+
+/* Chatbot styles */
+.chatbot-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+}
+
+.chat-bubble {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.App-link {
-    color: #61dafb;
+.chat-bubble:hover {
+    transform: scale(1.1);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    max-height: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 640px) {
+    .chat-window {
+        width: calc(100vw - 48px);
+        right: -12px;
     }
-    to {
-        transform: rotate(360deg);
-    }
+}
+
+/* Progress bar animation */
+.progress-bar {
+    transition: width 0.3s ease;
+}
+
+/* Status badges */
+.status-nuevo_lead { background-color: #3B82F6; }
+.status-cualificado { background-color: #8B5CF6; }
+.status-reunion_agendada { background-color: #F59E0B; }
+.status-propuesta_enviada { background-color: #EC4899; }
+.status-cierre_ganado { background-color: #00FF94; color: #000; }
+
+/* Radio group custom */
+.radio-option {
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.radio-option:hover {
+    border-color: rgba(0, 255, 148, 0.5);
+}
+
+.radio-option.selected {
+    border-color: #00FF94;
+    background-color: rgba(0, 255, 148, 0.1);
+}
+
+/* Input focus ring */
+.custom-input:focus {
+    outline: none;
+    border-color: #00FF94;
+    box-shadow: 0 0 0 2px rgba(0, 255, 148, 0.2);
 }

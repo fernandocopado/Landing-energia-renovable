@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +6,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
-
+from emergentintegrations.llm.chat import LlmChat, UserMessage
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -19,54 +19,157 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-# Create the main app without a prefix
-app = FastAPI()
+# LLM Key
+EMERGENT_LLM_KEY = os.environ.get('EMERGENT_LLM_KEY', '')
 
-# Create a router with the /api prefix
+app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
+# ========== MODELS ==========
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+class Lead(BaseModel):
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    company_name: str
+    website: Optional[str] = ""
+    main_service: str  # Placas Solares, Cargadores EV, Aerotermia, Otro
+    monthly_revenue: str
+    contact_name: str
+    email: str
+    phone: str
+    status: str = "nuevo_lead"  # nuevo_lead, cualificado, reunion_agendada, propuesta_enviada, cierre_ganado
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    notes: Optional[str] = ""
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
+class LeadCreate(BaseModel):
+    company_name: str
+    website: Optional[str] = ""
+    main_service: str
+    monthly_revenue: str
+    contact_name: str
+    email: str
+    phone: str
 
-# Add your routes to the router instead of directly to app
+class LeadStatusUpdate(BaseModel):
+    status: str
+
+class ChatRequest(BaseModel):
+    message: str
+    session_id: str
+
+class ChatResponse(BaseModel):
+    response: str
+    session_id: str
+
+# ========== LEAD ENDPOINTS ==========
+
+@api_router.post("/leads", response_model=Lead)
+async def create_lead(input: LeadCreate):
+    lead = Lead(**input.model_dump())
+    doc = lead.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.leads.insert_one(doc)
+    return lead
+
+@api_router.get("/leads", response_model=List[Lead])
+async def get_leads():
+    leads = await db.leads.find({}, {"_id": 0}).to_list(1000)
+    for lead in leads:
+        if isinstance(lead.get('created_at'), str):
+            lead['created_at'] = datetime.fromisoformat(lead['created_at'])
+    return leads
+
+@api_router.patch("/leads/{lead_id}/status", response_model=Lead)
+async def update_lead_status(lead_id: str, update: LeadStatusUpdate):
+    valid_statuses = ["nuevo_lead", "cualificado", "reunion_agendada", "propuesta_enviada", "cierre_ganado"]
+    if update.status not in valid_statuses:
+        raise HTTPException(status_code=400, detail="Invalid status")
+    
+    result = await db.leads.find_one_and_update(
+        {"id": lead_id},
+        {"$set": {"status": update.status}},
+        return_document=True,
+        projection={"_id": 0}
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Lead not found")
+    
+    if isinstance(result.get('created_at'), str):
+        result['created_at'] = datetime.fromisoformat(result['created_at'])
+    return result
+
+@api_router.delete("/leads/{lead_id}")
+async def delete_lead(lead_id: str):
+    result = await db.leads.delete_one({"id": lead_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Lead not found")
+    return {"message": "Lead deleted"}
+
+# ========== CHAT ENDPOINT ==========
+
+SYSTEM_PROMPT = """Eres un Estratega de Marketing Senior especializado en Energías Renovables (placas solares, cargadores de vehículos eléctricos, aerotermia).
+
+Tu nombre es "Alex" y trabajas para EnergyGrowth, una agencia de marketing digital.
+
+Tu objetivo es:
+1. Responder preguntas sobre estrategias de marketing para empresas de energías renovables
+2. Dar consejos sobre generación de leads, publicidad digital, SEO, LinkedIn B2B, etc.
+3. Si el usuario pregunta por presupuestos o quiere contratar servicios, guíalo amablemente a completar el formulario de la página
+
+Características:
+- Responde siempre en español
+- Sé profesional pero cercano
+- Da respuestas concisas pero útiles
+- Menciona ejemplos específicos del sector solar/EV cuando sea relevante
+- Si no sabes algo, admítelo y ofrece buscar más información
+
+Ejemplo de guía al formulario: "Para darte un presupuesto personalizado, te recomiendo completar nuestro formulario rápido. Solo te tomará 1 minuto y nuestro equipo te contactará con una estrategia a medida."
+"""
+
+@api_router.post("/chat", response_model=ChatResponse)
+async def chat_with_ai(request: ChatRequest):
+    if not EMERGENT_LLM_KEY:
+        raise HTTPException(status_code=500, detail="LLM key not configured")
+    
+    # Get chat history from DB
+    history = await db.chat_history.find(
+        {"session_id": request.session_id},
+        {"_id": 0}
+    ).sort("timestamp", 1).to_list(20)
+    
+    # Initialize chat
+    chat = LlmChat(
+        api_key=EMERGENT_LLM_KEY,
+        session_id=request.session_id,
+        system_message=SYSTEM_PROMPT
+    ).with_model("openai", "gpt-5.2")
+    
+    # Rebuild conversation context
+    for msg in history:
+        if msg.get("role") == "user":
+            chat.messages.append({"role": "user", "content": msg["content"]})
+        elif msg.get("role") == "assistant":
+            chat.messages.append({"role": "assistant", "content": msg["content"]})
+    
+    # Send message
+    user_message = UserMessage(text=request.message)
+    response = await chat.send_message(user_message)
+    
+    # Store messages in DB
+    timestamp = datetime.now(timezone.utc).isoformat()
+    await db.chat_history.insert_many([
+        {"session_id": request.session_id, "role": "user", "content": request.message, "timestamp": timestamp},
+        {"session_id": request.session_id, "role": "assistant", "content": response, "timestamp": timestamp}
+    ])
+    
+    return ChatResponse(response=response, session_id=request.session_id)
+
+# ========== ROOT ==========
+
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "EnergyGrowth API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
-
-# Include the router in the main app
 app.include_router(api_router)
 
 app.add_middleware(
@@ -77,7 +180,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
