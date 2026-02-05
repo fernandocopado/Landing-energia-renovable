@@ -197,7 +197,7 @@ export default function LandingPage() {
             <a href="#faq" className="hidden md:block text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200">
               FAQ
             </a>
-            <a href="/admin" className="text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200" data-testid="admin-link">
+            <a href="/login" className="text-sm text-[#A1A1AA] hover:text-[#00FF94] transition-colors duration-200" data-testid="admin-link">
               Admin
             </a>
           </div>
