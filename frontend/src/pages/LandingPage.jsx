@@ -263,7 +263,7 @@ export default function LandingPage() {
               {/* Right - Multi-step Form */}
               <div
                 id="lead-form"
-                className="bg-[#080808] border border-[#1a1a1a] p-8 lg:p-10 animate-fade-in-up delay-200"
+                className="bg-[#080808] border-2 border-[#00FF94]/50 p-8 lg:p-10 animate-fade-in-up delay-200 shadow-[0_0_30px_rgba(0,255,148,0.15)]"
                 style={{ animationFillMode: "forwards" }}
                 data-testid="lead-form-container"
               >
