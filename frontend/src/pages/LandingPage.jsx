@@ -290,11 +290,11 @@ export default function LandingPage() {
                     <div className="space-y-4">
                       <div>
                         <Label htmlFor="company_name" className="text-[#A1A1AA] mb-2 block">Nombre de la empresa *</Label>
-                        <Input id="company_name" data-testid="input-company-name" placeholder="Ej: Solar Solutions S.L." value={formData.company_name} onChange={(e) => handleInputChange("company_name", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
+                        <Input id="company_name" data-testid="input-company-name" placeholder="Ej: Solar Solutions S.L." value={formData.company_name} onChange={(e) => handleInputChange("company_name", e.target.value)} className="bg-[#0d0d0d] border-[#1a1a1a] focus:border-[#00FF94] h-12" />
                       </div>
                       <div>
                         <Label htmlFor="website" className="text-[#A1A1AA] mb-2 block">Web (opcional)</Label>
-                        <Input id="website" data-testid="input-website" placeholder="https://tuempresa.com" value={formData.website} onChange={(e) => handleInputChange("website", e.target.value)} className="bg-[#121212] border-[#27272A] focus:border-[#00FF94] h-12" />
+                        <Input id="website" data-testid="input-website" placeholder="https://tuempresa.com" value={formData.website} onChange={(e) => handleInputChange("website", e.target.value)} className="bg-[#0d0d0d] border-[#1a1a1a] focus:border-[#00FF94] h-12" />
                       </div>
                     </div>
                   </div>
