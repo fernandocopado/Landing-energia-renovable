@@ -473,6 +473,15 @@ export default function LandingPage() {
                 <p className="text-[#A1A1AA] text-lg mb-2">HOLA, SOY</p>
                 <h3 className="text-4xl md:text-5xl font-black mb-4">FERNANDO COPADO</h3>
                 <p className="text-xl text-[#00FF94] font-bold mb-6">Embudos de Ventas y Publicidad Digital</p>
+                <a 
+                  href="https://www.linkedin.com/in/fernando-copado-consultor-growth-marketing/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#A1A1AA] hover:text-[#00FF94] transition-colors mb-6"
+                >
+                  <Linkedin className="w-5 h-5" />
+                  <span className="text-sm">Ver perfil en LinkedIn</span>
+                </a>
                 
                 <div className="space-y-4 text-[#A1A1AA]">
                   <p>
@@ -499,10 +508,16 @@ export default function LandingPage() {
               <div className="border-l-2 border-[#00FF94] pl-8 order-2 md:order-1">
                 <p className="text-[#A1A1AA] text-lg mb-2">HOLA, SOY</p>
                 <h3 className="text-4xl md:text-5xl font-black mb-4">DOMINGO BARQUILLA</h3>
-                <p className="text-xl text-[#00FF94] font-bold mb-6 flex items-center gap-2">
+                <p className="text-xl text-[#00FF94] font-bold mb-4">LinkedIn Lead Generation & Marketing Automatizado</p>
+                <a 
+                  href="https://www.linkedin.com/in/domingobarquilla/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#A1A1AA] hover:text-[#00FF94] transition-colors mb-6"
+                >
                   <Linkedin className="w-5 h-5" />
-                  LinkedIn Lead Generation & Marketing Automatizado
-                </p>
+                  <span className="text-sm">Ver perfil en LinkedIn</span>
+                </a>
                 
                 <div className="space-y-4 text-[#A1A1AA]">
                   <p>
