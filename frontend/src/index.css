@@ -5,9 +5,10 @@
 @tailwind utilities;
 
 :root {
-    --bg-default: #050505;
-    --bg-paper: #0A0A0A;
-    --bg-subtle: #121212;
+    --bg-default: #000000;
+    --bg-paper: #080808;
+    --bg-subtle: #0d0d0d;
+    --bg-card: #111111;
     --primary: #00FF94;
     --primary-hover: #00CC76;
     --primary-foreground: #000000;
@@ -15,7 +16,7 @@
     --text-primary: #FFFFFF;
     --text-secondary: #A1A1AA;
     --text-muted: #52525B;
-    --border-default: #27272A;
+    --border-default: #1a1a1a;
     --border-active: #00FF94;
 }
 
