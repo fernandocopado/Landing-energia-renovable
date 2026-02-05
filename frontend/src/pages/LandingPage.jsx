@@ -446,7 +446,7 @@ export default function LandingPage() {
         </section>
 
         {/* ==================== ABOUT US SECTION ==================== */}
-        <section id="nosotros" className="px-6 py-24 bg-[#0A0A0A]">
+        <section id="nosotros" className="px-6 py-24">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold mb-16 text-center">
               Y estos somos <span className="text-[#00FF94]">nosotros</span>
